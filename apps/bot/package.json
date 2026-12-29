@@ -1,0 +1,1 @@
+{"name":"@pizza-lab/bot","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"tsx watch src/index.ts","start":"tsx src/index.ts"},"dependencies":{"grammy":"^1.48.1","tsx":"^4.23.16"}}

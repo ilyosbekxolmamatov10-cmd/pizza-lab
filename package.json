@@ -1,0 +1,43 @@
+{
+  "name": "pizza-lab",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,app,admin -c yellow,red,cyan \"npm run dev -w @pizza-lab/api\" \"npm run dev -w @pizza-lab/miniapp\" \"npm run dev -w @pizza-lab/admin\"",
+    "deploy": "node --import tsx tools/deploy.ts",
+    "railway:token": "node --import tsx tools/railwayToken.ts",
+    "telegram": "node --import tsx tools/telegram.ts",
+    "dev:bot": "npm run dev -w @pizza-lab/bot",
+    "build": "npm run build -w @pizza-lab/miniapp && npm run build -w @pizza-lab/admin",
+    "build:server": "node --import tsx tools/buildServer.ts",
+    "start": "node --import tsx tools/start.ts",
+    "start:api": "npm run start -w @pizza-lab/api",
+    "start:bot": "npm run start -w @pizza-lab/bot",
+    "db:migrate": "npm run migrate -w @pizza-lab/api",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p packages/shared && tsc --noEmit -p apps/api && tsc --noEmit -p apps/bot && tsc --noEmit -p apps/miniapp && tsc --noEmit -p apps/admin && tsc --noEmit -p tools"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "esbuild": "0.28.2",
+    "railway": "^3.26.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
